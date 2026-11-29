@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import PropTypes from 'prop-types'
 import { Link, useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -7,11 +6,33 @@ import { Header } from '../components/Header.jsx'
 import { Post } from '../components/Post.jsx'
 import { EditPost } from '../components/EditPost.jsx'
 import { getPostById, deletePost } from '../api/posts.js'
+import { useEffect, useState } from 'react'
+import { postTrackEvent } from '../api/events.js'
 import { useAuth } from '../contexts/AuthContext.jsx'
+
 import { Helmet } from 'react-helmet-async'
+
 import { getUserInfo } from '../api/users.js'
 
 export function ViewPost({ postId }) {
+  const [session, setSession] = useState()
+
+  const trackEventMutation = useMutation({
+    mutationFn: (action) => postTrackEvent({ postId, action, session }),
+    OnSuccess: (data) => setSession(data?.session),
+  })
+
+  useEffect(() => {
+    let timeout = setTimeout(() => {
+      trackEventMutation.mutate('startView')
+      timeout = null
+    }, 1000)
+    return () => {
+      if (timeout) clearTimeout(timeout)
+      else trackEventMutation.mutate('endView')
+    }
+  }, [])
+
   const [token] = useAuth()
   const [isEditing, setIsEditing] = useState(false)
   const navigate = useNavigate()
