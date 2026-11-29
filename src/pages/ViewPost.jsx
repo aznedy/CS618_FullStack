@@ -9,6 +9,7 @@ import { EditPost } from '../components/EditPost.jsx'
 import { getPostById, deletePost } from '../api/posts.js'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { Helmet } from 'react-helmet-async'
+import { GetUserInfo } from '../api/users.js'
 
 export function ViewPost({ postId }) {
   const [token] = useAuth()
@@ -24,6 +25,13 @@ export function ViewPost({ postId }) {
       return str
     }
   }
+
+  const userInfoQuery = useQuery({
+    queryKey: ['users', post?.author],
+    queryFn: () => GetUserInfo(post?.author),
+    enabled: Boolean(post?.author),
+  })
+  const userInfo = userInfoQuery.data ?? {}
 
   const postQuery = useQuery({
     queryKey: ['post', postId],
@@ -65,6 +73,20 @@ export function ViewPost({ postId }) {
             <Helmet>
               <title>{post.title} - McDuck Recipes Blog!</title>
               <meta name='description' content={truncate(post.contents)} />
+              <meta property='og:type' content='article' />
+              <meta property='og:title' content={post.title} />
+              <meta
+                property='og:article:published_time'
+                content={post.createdAt}
+              />
+              <meta
+                property='og:article:modified_time'
+                content={post.updatedAt}
+              />
+              <meta property='og:article:author' content={userInfo.username} />
+              {(post.tags ?? []).map((tag) => (
+                <meta key={tag} property='og:article:tag' content={tag} />
+              ))}
             </Helmet>
           )}
           <h1>Recipe</h1>
