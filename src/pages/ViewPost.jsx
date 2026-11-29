@@ -91,26 +91,24 @@ export function ViewPost({ postId }) {
       {!postQuery.isLoading && !post && `Recipe with id ${postId} not found.`}
       {post && !isEditing && (
         <div>
-          {post && (
-            <Helmet>
-              <title>{post.title} - McDuck Recipes Blog!</title>
-              <meta name='description' content={truncate(post.contents)} />
-              <meta property='og:type' content='article' />
-              <meta property='og:title' content={post.title} />
-              <meta
-                property='og:article:published_time'
-                content={post.createdAt}
-              />
-              <meta
-                property='og:article:modified_time'
-                content={post.updatedAt}
-              />
-              <meta property='og:article:author' content={userInfo.username} />
-              {(post.tags ?? []).map((tag) => (
-                <meta key={tag} property='og:article:tag' content={tag} />
-              ))}
-            </Helmet>
-          )}
+          <Helmet>
+            <title>{post.title} - McDuck Recipes Blog!</title>
+            <meta name='description' content={truncate(post.contents)} />
+            <meta property='og:type' content='article' />
+            <meta property='og:title' content={post.title} />
+            <meta
+              property='og:article:published_time'
+              content={post.createdAt}
+            />
+            <meta
+              property='og:article:modified_time'
+              content={post.updatedAt}
+            />
+            <meta property='og:article:author' content={userInfo.username} />
+            {(post.tags ?? []).map((tag) => (
+              <meta key={tag} property='og:article:tag' content={tag} />
+            ))}
+          </Helmet>
           <h1>Recipe</h1>
           <hr />
           <Post {...post} fullPost />
@@ -132,19 +130,12 @@ export function ViewPost({ postId }) {
           {deletePostMutation.isError && (
             <div className='form-error'>{deletePostMutation.error.message}</div>
           )}
+          <hr />
+          <PostStats postId={postId} />
         </div>
       )}
       {post && isEditing && (
         <EditPost post={post} onDone={() => setIsEditing(false)} />
-      )}
-      {post ? (
-        <div>
-          <Post {...post} fullPost />
-          <hr />
-          <PostStats postId={postId} />
-        </div>
-      ) : (
-        `Post with id ${postId} not found.`
       )}
     </div>
   )
