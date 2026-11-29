@@ -19,7 +19,7 @@ export function ViewPost({ postId }) {
 
   const trackEventMutation = useMutation({
     mutationFn: (action) => postTrackEvent({ postId, action, session }),
-    OnSuccess: (data) => setSession(data?.session),
+    onSuccess: (data) => setSession(data?.session),
   })
 
   useEffect(() => {
@@ -47,18 +47,18 @@ export function ViewPost({ postId }) {
     }
   }
 
+  const postQuery = useQuery({
+    queryKey: ['post', postId],
+    queryFn: () => getPostById(postId),
+  })
+  const post = postQuery.data
+
   const userInfoQuery = useQuery({
     queryKey: ['users', post?.author],
     queryFn: () => getUserInfo(post?.author),
     enabled: Boolean(post?.author),
   })
   const userInfo = userInfoQuery.data ?? {}
-
-  const postQuery = useQuery({
-    queryKey: ['post', postId],
-    queryFn: () => getPostById(postId),
-  })
-  const post = postQuery.data
 
   const deletePostMutation = useMutation({
     mutationFn: () => deletePost(token, postId),
