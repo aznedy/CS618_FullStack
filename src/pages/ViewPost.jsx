@@ -9,6 +9,7 @@ import { getPostById, deletePost } from '../api/posts.js'
 import { useEffect, useState } from 'react'
 import { postTrackEvent } from '../api/events.js'
 import { useAuth } from '../contexts/AuthContext.jsx'
+import { PostStats } from '../components/PostStats.jsx'
 
 import { Helmet } from 'react-helmet-async'
 
@@ -135,6 +136,15 @@ export function ViewPost({ postId }) {
       )}
       {post && isEditing && (
         <EditPost post={post} onDone={() => setIsEditing(false)} />
+      )}
+      {post ? (
+        <div>
+          <Post {...post} fullPost />
+          <hr />
+          <PostStats postId={postId} />
+        </div>
+      ) : (
+        `Post with id ${postId} not found.`
       )}
     </div>
   )
