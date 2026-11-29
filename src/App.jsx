@@ -1,48 +1,20 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import {
-  createBrowserRouter,
-  RouterProvider,
-  useParams,
-} from 'react-router-dom'
-import '@fontsource/roboto-slab/400.css'
-import '@fontsource/roboto-slab/700.css'
-import './index.css'
-import { Blog } from './pages/Blog.jsx'
-import { Signup } from './pages/Signup.jsx'
-import { Login } from './pages/Login.jsx'
-import { ViewPost } from './pages/ViewPost.jsx'
+import PropTypes from 'prop-types'
 import { AuthContextProvider } from './contexts/AuthContext.jsx'
+import { HelmetProvider } from 'react-helmet-async'
 
 const queryClient = new QueryClient()
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <Blog />,
-  },
-  {
-    path: '/signup',
-    element: <Signup />,
-  },
-  {
-    path: '/login',
-    element: <Login />,
-  },
-  {
-    path: '/posts/:postId/:slug?',
-    Component() {
-      const { postId } = useParams()
-      return <ViewPost postId={postId} />
-    },
-  },
-])
-
-export function App() {
+export function App({ children }) {
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthContextProvider>
-        <RouterProvider router={router} />
-      </AuthContextProvider>
-    </QueryClientProvider>
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthContextProvider>{children}</AuthContextProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
   )
+}
+
+App.propTypes = {
+  children: PropTypes.element.isRequired,
 }

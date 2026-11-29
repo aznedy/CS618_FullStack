@@ -8,12 +8,22 @@ import { Post } from '../components/Post.jsx'
 import { EditPost } from '../components/EditPost.jsx'
 import { getPostById, deletePost } from '../api/posts.js'
 import { useAuth } from '../contexts/AuthContext.jsx'
+import { Helmet } from 'react-helmet-async'
 
 export function ViewPost({ postId }) {
   const [token] = useAuth()
   const [isEditing, setIsEditing] = useState(false)
   const navigate = useNavigate()
   const queryClient = useQueryClient()
+
+  function truncate(str, max = 160) {
+    if (!str) return str
+    if (str.length > max) {
+      return str.slice(0, max - 3) + '...'
+    } else {
+      return str
+    }
+  }
 
   const postQuery = useQuery({
     queryKey: ['post', postId],
@@ -51,6 +61,14 @@ export function ViewPost({ postId }) {
       {!postQuery.isLoading && !post && `Recipe with id ${postId} not found.`}
       {post && !isEditing && (
         <div>
+          {post && (
+            <Helmet>
+              <title>{post.title} - McDuck Recipes Blog!</title>
+              <meta name='description' content={truncate(post.contents)} />
+            </Helmet>
+          )}
+          <h1>Recipe</h1>
+          <hr />
           <Post {...post} fullPost />
           {isOwner && (
             <p>

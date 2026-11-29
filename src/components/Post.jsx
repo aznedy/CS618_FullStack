@@ -2,14 +2,8 @@ import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import { User } from './User.jsx'
 import { resolveImageUrl } from '../api/images.js'
-// Optional readable slug for /posts/:postId/:slug? — the page loads by id, not slug.
-function slugify(title) {
-  return title
-    .toLowerCase()
-    .trim()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-}
+import slug from 'slug'
+
 function formatIngredient(ingredient) {
   const amount = ingredient.quantity?.amount
   const parts = [
@@ -36,7 +30,7 @@ export function Post({
         {fullPost || !_id ? (
           title
         ) : (
-          <Link to={`/posts/${_id}/${slugify(title)}`}>{title}</Link>
+          <Link to={`/posts/${_id}/${slug(title)}`}>{title}</Link>
         )}
       </h3>
       {fullPost && ingredients?.length > 0 && (

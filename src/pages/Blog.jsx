@@ -9,6 +9,7 @@ import { Header } from '../components/Header.jsx'
 import { getPosts } from '../api/posts.js'
 import { getUserInfo } from '../api/users.js'
 import { useAuth } from '../contexts/AuthContext.jsx'
+import { Helmet } from 'react-helmet-async'
 
 export function Blog() {
   const [token] = useAuth()
@@ -20,6 +21,7 @@ export function Blog() {
     queryKey: ['posts', { author, sortBy, sortOrder }],
     queryFn: () => getPosts({ author, sortBy, sortOrder }),
   })
+
   const posts = postsQuery.data ?? []
 
   // Same query key as the User component, so this reuses its cached result.
@@ -33,6 +35,10 @@ export function Blog() {
 
   return (
     <div>
+      <Helmet>
+        <title>McDuck Recipes Blog!</title>
+        <meta name='description' content='A blog for sharing recipes.' />
+      </Helmet>
       <Header />
       <h1>Welcome to the McDuck Recipes Blog!</h1>
       <hr />

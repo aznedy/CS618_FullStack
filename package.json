@@ -4,8 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node server",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build --outDir dist/client",
+    "build:server": "vite build --ssr src/entry-server.jsx --outDir dist/server",
+    "start": "cross-env NODE_ENV=production node server",
     "lint": "eslint src",
     "preview": "vite preview",
     "prepare": "husky install"
@@ -14,12 +17,18 @@
     "@fontsource/roboto-slab": "^5.3.0",
     "@tanstack/react-query": "^5.12.2",
     "canvas-confetti": "^1.9.4",
+    "compression": "^1.7.4",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
     "jwt-decode": "^4.0.0",
     "mongodb": "^6.3.0",
     "prop-types": "^15.8.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.21.0"
+    "react-helmet-async": "^3.2.0",
+    "react-router-dom": "^6.21.0",
+    "slug": "^12.0.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^18.4.3",

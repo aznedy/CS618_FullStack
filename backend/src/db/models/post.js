@@ -1,7 +1,6 @@
 import mongoose, { Schema } from 'mongoose'
 
-// Single ingredient line, e.g. { name ': 'Flour', quantity: '2', unti: 'cups' }
-// No addressing of single ingredients by its id.
+// Single ingredient line { name ': 'Flour', quantity: '2', unti: 'cups' }
 
 const ingredientSchema = new Schema(
   {
