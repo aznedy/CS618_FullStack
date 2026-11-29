@@ -9,7 +9,7 @@ import { EditPost } from '../components/EditPost.jsx'
 import { getPostById, deletePost } from '../api/posts.js'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { Helmet } from 'react-helmet-async'
-import { GetUserInfo } from '../api/users.js'
+import { getUserInfo } from '../api/users.js'
 
 export function ViewPost({ postId }) {
   const [token] = useAuth()
@@ -28,7 +28,7 @@ export function ViewPost({ postId }) {
 
   const userInfoQuery = useQuery({
     queryKey: ['users', post?.author],
-    queryFn: () => GetUserInfo(post?.author),
+    queryFn: () => getUserInfo(post?.author),
     enabled: Boolean(post?.author),
   })
   const userInfo = userInfoQuery.data ?? {}
