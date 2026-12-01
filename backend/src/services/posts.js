@@ -16,11 +16,16 @@ export async function createPost(
   return await post.save()
 }
 
+export const SORTABLE_FIELDS = ['createdAt', 'updatedAt', 'likeCount', 'title']
+
 async function listPosts(
   query = {},
   { sortBy = 'createdAt', sortOrder = 'descending' } = {},
 ) {
-  return await Post.find(query).sort({ [sortBy]: sortOrder })
+  const field = SORTABLE_FIELDS.includes(sortBy) ? sortBy : 'createdAt'
+  const order = sortOrder === 'ascending' ? 'ascending' : 'descending'
+  // Newest first breaks ties, so posts with equal like counts keep a stable order.
+  return await Post.find(query).sort({ [field]: order, createdAt: -1 })
 }
 
 export async function listAllPosts(options) {
