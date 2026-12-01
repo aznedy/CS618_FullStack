@@ -1,6 +1,7 @@
 import { GraphQLError } from 'graphql'
 import { createUser, loginUser } from '../services/users.js'
-import { createPost } from '../services/posts.js'
+import { createPost, getPostById } from '../services/posts.js'
+import { likePost, unlikePost } from '../services/likes.js'
 
 export const mutationSchema = `#graphql
   input QuantityInput {
@@ -22,6 +23,8 @@ export const mutationSchema = `#graphql
       tags: [String]
       ingredients: [IngredientInput!]
       imageUrl: String
+      likePost(postId: ID!): Post
+      unlikePost(postId: ID!): Post
     ): Post
   }
 `
@@ -56,6 +59,16 @@ export const mutationResolver = {
         ingredients,
         imageUrl,
       })
+    },
+    likePost: async (parent, { postId }, { auth }) => {
+      requireAuth(auth)
+      if ((await likePost(auth.sub, postId)) === null) return null
+      return await getPostById(postId)
+    },
+    unlikePost: async (parent, { postId }, { auth }) => {
+      requireAuth(auth)
+      if ((await unlikePost(auth.sub, postId)) === null) return null
+      return await getPostById(postId)
     },
   },
 }

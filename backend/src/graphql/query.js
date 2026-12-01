@@ -6,6 +6,7 @@ import {
 } from '../services/posts.js'
 
 import { getUserInfoById } from '../services/users.js'
+import { getTopPosts } from '../services/likes.js'
 
 export const querySchema = `#graphql
   input PostsOptions {
@@ -20,6 +21,7 @@ export const querySchema = `#graphql
     postsByAuthor(username: String!, options: PostsOptions): [Post!]!
     postsByTag(tag: String!, options: PostsOptions): [Post!]!
     postById(id: ID!, options: PostsOptions): Post
+    topPosts(limit: Int): [Post!]!
   }
 `
 
@@ -39,6 +41,9 @@ export const queryResolver = {
     },
     postById: async (parent, { id }) => {
       return await getPostById(id)
+    },
+    topPosts: async (parent, { limit }) => {
+      return await getTopPosts({ limit: limit ?? 5 })
     },
     userById: async (parent, { id }) => {
       return await getUserInfoById(id)

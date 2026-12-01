@@ -6,6 +6,7 @@ import { postsRoutes } from './routes/posts.js'
 import { userRoutes } from './routes/users.js'
 import { imageRoutes } from './routes/images.js'
 import { eventRoutes } from './routes/events.js'
+import { likeRoutes } from './routes/likes.js'
 import { optionalAuth } from './middleware/jwt.js'
 
 import { ApolloServer } from '@apollo/server'
@@ -20,6 +21,7 @@ postsRoutes(app)
 userRoutes(app)
 imageRoutes(app)
 eventRoutes(app)
+likeRoutes(app)
 
 app.get('/', (req, res) => {
   res.send(
