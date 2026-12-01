@@ -3,12 +3,37 @@ import { createUser, loginUser } from '../services/users.js'
 import { createPost } from '../services/posts.js'
 
 export const mutationSchema = `#graphql
-    type Mutation {
-      signupUser(username: String!, password: String!): User
-      loginUser(username: String!, password: String!): String
-      createPost(title: String!, contents: String, tags: [String]): Post
-    }
+  input QuantityInput {
+    amount: Float
+  }
+
+  input IngredientInput {
+    name: String!
+    quantity: QuantityInput
+    unit: String
+  }
+
+  type Mutation {
+    signupUser(username: String!, password: String!): User
+    loginUser(username: String!, password: String!): String
+    createPost(
+      title: String!
+      contents: String
+      tags: [String]
+      ingredients: [IngredientInput!]
+      imageUrl: String
+    ): Post
+  }
 `
+
+function requireAuth(auth) {
+  if (!auth) {
+    throw new GraphQLError(
+      'You need to be authenticated to perform this action.',
+      { extensions: { code: 'UNAUTHORIZED' } },
+    )
+  }
+}
 
 export const mutationResolver = {
   Mutation: {
@@ -18,18 +43,19 @@ export const mutationResolver = {
     loginUser: async (parent, { username, password }) => {
       return await loginUser({ username, password })
     },
-    createPost: async (parent, { title, contents, tags }, { auth }) => {
-      if (!auth) {
-        throw new GraphQLError(
-          'You need to be authenticated to perform this action.',
-          {
-            extensions: {
-              code: 'UNAUTHORIZED',
-            },
-          },
-        )
-      }
-      return await createPost(auth.sub, { title, contents, tags })
+    createPost: async (
+      parent,
+      { title, contents, tags, ingredients, imageUrl },
+      { auth },
+    ) => {
+      requireAuth(auth)
+      return await createPost(auth.sub, {
+        title,
+        contents,
+        tags,
+        ingredients,
+        imageUrl,
+      })
     },
   },
 }

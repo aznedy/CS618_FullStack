@@ -1,16 +1,33 @@
-import { listPostsByAuthor } from '../services/posts.js'
+import { getUserInfoById } from '../services/users.js'
 
-export const userSchema = `#graphql
-  type User {
-    username: String!
-    posts: [Post!]!
+export const postSchema = `#graphql
+  type Quantity {
+    amount: Float
+  }
+
+  type Ingredient {
+    name: String!
+    quantity: Quantity
+    unit: String
+  }
+
+  type Post {
+    id: ID!
+    title: String!
+    author: User
+    contents: String
+    tags: [String!]
+    ingredients: [Ingredient!]
+    imageUrl: String
+    createdAt: Float
+    updatedAt: Float
   }
 `
 
-export const userResolver = {
-  User: {
-    posts: async (user) => {
-      return await listPostsByAuthor(user.username)
+export const postResolver = {
+  Post: {
+    author: async (post) => {
+      return await getUserInfoById(post.author)
     },
   },
 }

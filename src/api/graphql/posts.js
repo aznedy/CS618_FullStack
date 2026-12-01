@@ -6,6 +6,14 @@ export const POST_FIELDS = gql`
     title
     contents
     tags
+    imageUrl
+    ingredients {
+      name
+      quantity {
+        amount
+      }
+      unit
+    }
     updatedAt
     createdAt
     author {
@@ -33,9 +41,20 @@ export const GET_POSTS_BY_AUTHOR = gql`
 `
 
 export const CREATE_POST = gql`
-  ${POST_FIELDS}
-  mutation createPost($title: String!, $contents: String, $tags: [String!]) {
-    createPost(title: $title, contents: $contents, tags: $tags) {
+  mutation createPost(
+    $title: String!
+    $contents: String
+    $tags: [String!]
+    $ingredients: [IngredientInput!]
+    $imageUrl: String
+  ) {
+    createPost(
+      title: $title
+      contents: $contents
+      tags: $tags
+      ingredients: $ingredients
+      imageUrl: $imageUrl
+    ) {
       id
       title
     }

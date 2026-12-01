@@ -22,6 +22,7 @@ export function Blog() {
 
   const postsQuery = useGraphQLQuery(author ? GET_POSTS_BY_AUTHOR : GET_POSTS, {
     variables: { author, options: { sortBy, sortOrder } },
+    fetchPolicy: 'cache-and-network',
   })
 
   const posts = postsQuery.data?.postsByAuthor ?? postsQuery.data?.posts ?? []
