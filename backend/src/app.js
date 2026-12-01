@@ -7,6 +7,10 @@ import { userRoutes } from './routes/users.js'
 import { imageRoutes } from './routes/images.js'
 import { eventRoutes } from './routes/events.js'
 
+import { ApolloServer } from '@apollo/server'
+import { expressMiddleware } from '@apollo/server/express4'
+import { typeDefs, resolvers } from './graphql/index.js'
+
 const app = express()
 app.use(cors())
 app.use(bodyParser.json())
@@ -23,3 +27,12 @@ app.get('/', (req, res) => {
 })
 
 export { app }
+
+const apolloServer = new ApolloServer({
+  typeDefs,
+  resolvers,
+})
+
+apolloServer
+  .start()
+  .then(() => app.use('/graphql', expressMiddleware(apolloServer)))

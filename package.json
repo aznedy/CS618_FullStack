@@ -14,6 +14,7 @@
     "prepare": "husky install"
   },
   "dependencies": {
+    "@apollo/client": "^3.9.5",
     "@fontsource/roboto-slab": "^5.3.0",
     "@tanstack/react-query": "^5.12.2",
     "canvas-confetti": "^1.9.4",
@@ -21,6 +22,7 @@
     "cross-env": "^7.0.3",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
+    "graphql": "^16.8.1",
     "jwt-decode": "^4.0.0",
     "mongodb": "^6.3.0",
     "prop-types": "^15.8.1",

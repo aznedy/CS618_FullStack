@@ -14,7 +14,7 @@ function formatIngredient(ingredient) {
   return parts.join(' ')
 }
 export function Post({
-  _id,
+  id,
   title,
   contents,
   author,
@@ -27,10 +27,10 @@ export function Post({
     <article className={fullPost ? 'recipe-full' : 'recipe-card'}>
       {src && <img className='recipe-card__image' src={src} alt={title} />}
       <h3 className='recipe-card__title'>
-        {fullPost || !_id ? (
+        {fullPost || !id ? (
           title
         ) : (
-          <Link to={`/posts/${_id}/${slug(title)}`}>{title}</Link>
+          <Link to={`/posts/${id}/${slug(title)}`}>{title}</Link>
         )}
       </h3>
       {fullPost && ingredients?.length > 0 && (
@@ -49,17 +49,17 @@ export function Post({
       {author && (
         <em className='recipe-card__meta'>
           <br />
-          Written by <User id={author} />
+          Written by <User {...author} />
         </em>
       )}
     </article>
   )
 }
 Post.propTypes = {
-  _id: PropTypes.string,
+  id: PropTypes.string,
   title: PropTypes.string.isRequired,
   contents: PropTypes.string,
-  author: PropTypes.string,
+  author: PropTypes.shape(User.propTypes),
   imageUrl: PropTypes.string,
   ingredients: PropTypes.arrayOf(
     PropTypes.shape({

@@ -10,11 +10,13 @@
     "lint": "eslint src"
   },
   "dependencies": {
+    "@apollo/server": "^4.10.0",
     "bcrypt": "^5.1.1",
     "body-parser": "^1.20.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express-jwt": "^8.4.1",
+    "graphql": "^16.8.1",
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^6.3.0",
     "mongoose": "^8.0.2",
@@ -51,6 +53,7 @@
   "allowScripts": {
     "esbuild@0.21.5": true,
     "bcrypt@5.1.1": true,
-    "mongodb-memory-server@9.5.0": true
+    "mongodb-memory-server@9.5.0": true,
+    "@apollo/protobufjs@1.2.8": true
   }
 }

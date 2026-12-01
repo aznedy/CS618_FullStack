@@ -111,7 +111,7 @@ export function ViewPost({ postId }) {
           </Helmet>
           <h1>Recipe</h1>
           <hr />
-          <Post {...post} fullPost />
+          <Post {...post} id={postId} author={userInfo} fullPost />
           {isOwner && (
             <p>
               <button type='button' onClick={() => setIsEditing(true)}>
