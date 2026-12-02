@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react'
 import { postTrackEvent } from '../api/events.js'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { PostStats } from '../components/PostStats.jsx'
+import { LikeButton } from '../components/LikeButton.jsx'
 
 import { Helmet } from 'react-helmet-async'
 
@@ -69,9 +70,11 @@ export function ViewPost({ postId }) {
     },
   })
 
-  // Showing the buttons is a convenience. The backend still checks
-  // ownership on every PATCH and DELETE.
-  const isOwner = Boolean(token && post && jwtDecode(token).sub === post.author)
+  // Showing the buttons is a convenience. The backend checks
+  // ownership on PATCH and DELETE.
+  const userId = token ? jwtDecode(token).sub : null
+  const isOwner = Boolean(userId && post && userId === post.author)
+  const liked = Boolean(userId && post?.likes?.includes(userId))
 
   const handleDelete = () => {
     if (window.confirm('Delete this recipe? This cannot be undone.')) {
@@ -116,6 +119,11 @@ export function ViewPost({ postId }) {
             id={postId}
             author={userInfo.username ? userInfo : undefined}
             fullPost
+          />
+          <LikeButton
+            postId={postId}
+            likeCount={post.likeCount ?? 0}
+            liked={liked}
           />
           {isOwner && (
             <p>

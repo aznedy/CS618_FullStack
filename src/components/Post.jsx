@@ -20,6 +20,7 @@ export function Post({
   author,
   imageUrl,
   ingredients,
+  likeCount,
   fullPost = false,
 }) {
   const src = resolveImageUrl(imageUrl)
@@ -52,6 +53,11 @@ export function Post({
           Written by <User {...author} />
         </em>
       )}
+      {!fullPost && likeCount !== undefined && likeCount !== null && (
+        <div className='recipe-card__meta'>
+          {likeCount} {likeCount === 1 ? 'like' : 'likes'}
+        </div>
+      )}
     </article>
   )
 }
@@ -68,5 +74,6 @@ Post.propTypes = {
       unit: PropTypes.string,
     }),
   ),
+  likeCount: PropTypes.number,
   fullPost: PropTypes.bool,
 }
