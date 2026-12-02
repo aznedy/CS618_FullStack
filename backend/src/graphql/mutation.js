@@ -23,9 +23,9 @@ export const mutationSchema = `#graphql
       tags: [String]
       ingredients: [IngredientInput!]
       imageUrl: String
-      likePost(postId: ID!): Post
-      unlikePost(postId: ID!): Post
     ): Post
+    likePost(postId: ID!): Post
+    unlikePost(postId: ID!): Post
   }
 `
 

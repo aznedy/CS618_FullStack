@@ -13,6 +13,7 @@ import { Helmet } from 'react-helmet-async'
 import { useQuery as useGraphQLQuery } from '@apollo/client/react/index.js'
 import { GET_POSTS, GET_POSTS_BY_AUTHOR } from '../api/graphql/posts.js'
 import { GET_USER_BY_ID } from '../api/graphql/users.js'
+import { TopPosts } from '../components/TopPosts.jsx'
 
 export function Blog() {
   const [token] = useAuth()
@@ -53,6 +54,8 @@ export function Blog() {
       <hr />
       <CreatePost />
       <hr />
+      <TopPosts />
+      <hr />
       Filter by:
       <PostFilter
         field='author'
@@ -71,7 +74,7 @@ export function Blog() {
         </p>
       )}
       <PostSorting
-        fields={['createdAt', 'updatedAt']}
+        fields={['createdAt', 'updatedAt', 'likeCount']}
         value={sortBy}
         onChange={(value) => setSortBy(value)}
         orderValue={sortOrder}

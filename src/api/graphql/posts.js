@@ -14,6 +14,7 @@ export const POST_FIELDS = gql`
       }
       unit
     }
+    likeCount
     updatedAt
     createdAt
     author {
@@ -57,6 +58,19 @@ export const CREATE_POST = gql`
     ) {
       id
       title
+    }
+  }
+`
+
+export const GET_TOP_POSTS = gql`
+  query getTopPosts($limit: Int) {
+    topPosts(limit: $limit) {
+      id
+      title
+      likeCount
+      author {
+        username
+      }
     }
   }
 `
