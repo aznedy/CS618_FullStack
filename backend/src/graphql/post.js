@@ -27,7 +27,6 @@ export const postSchema = `#graphql
 
 export const postResolver = {
   Post: {
-    // Mongoose documents have an id getter, aggregation results only have _id.
     id: (post) => post._id.toString(),
     likeCount: (post) => post.likeCount ?? 0,
     author: async (post) => {

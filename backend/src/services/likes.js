@@ -1,7 +1,7 @@
 import mongoose from 'mongoose'
 import { Post } from '../db/models/post.js'
 
-// Returns { likeCount, liked } or null when the post doesn't exist.
+// Return { likeCount, liked } OR null if the post doesn't exist.
 async function likeState(userId, postId) {
   const post = await Post.findById(postId, { likes: 1, likeCount: 1 })
   if (post === null) return null
@@ -13,8 +13,7 @@ async function likeState(userId, postId) {
 
 export async function likePost(userId, postId) {
   if (!mongoose.isValidObjectId(postId)) return null
-  // The filter only matches if this user hasn't liked the post yet, so a
-  // second click (or a double click) changes nothing.
+  // filter matches posts that user hasn't liked.
   await Post.updateOne(
     { _id: postId, likes: { $ne: userId } },
     { $push: { likes: userId }, $inc: { likeCount: 1 } },
