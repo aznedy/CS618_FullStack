@@ -30,6 +30,15 @@ socket.on('connect_error', (err) => {
   console.error('socket.io connect error:', err)
 })
 
+socket.on('connect', () => {
+  console.log('Connected to socket.io as ', socket.id)
+  socket.emit('chat message', 'Hello from the client!')
+})
+
+socket.on('chat.message', (msg) => {
+  console.log(`${msg.username}: ${msg.message}`)
+})
+
 const apolloClient = new ApolloClient({
   uri: import.meta.env.VITE_GRAPHQL_URL,
   cache: new InMemoryCache(),
