@@ -1,5 +1,6 @@
 import { Post } from '../db/models/post.js'
 import { User } from '../db/models/user.js'
+import { broadcast } from '../socket.js'
 
 export async function createPost(
   userId,
@@ -13,7 +14,13 @@ export async function createPost(
     ingredients,
     imageUrl,
   })
-  return await post.save()
+  const savedPost = await post.save()
+  // Broadcast new recipe to all connected clients (REST & GraphQL mutations)
+  broadcast('post.created', {
+    id: savedPost._id.toString(),
+    title: savedPost.title,
+  })
+  return savedPost
 }
 
 export const SORTABLE_FIELDS = ['createdAt', 'updatedAt', 'likeCount', 'title']

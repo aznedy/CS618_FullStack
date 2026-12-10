@@ -1,6 +1,8 @@
+import { createServer } from 'node:http'
 import express from 'express'
 import cors from 'cors'
 import bodyParser from 'body-parser'
+import { Server } from 'socket.io'
 
 import { postsRoutes } from './routes/posts.js'
 import { userRoutes } from './routes/users.js'
@@ -8,6 +10,7 @@ import { imageRoutes } from './routes/images.js'
 import { eventRoutes } from './routes/events.js'
 import { likeRoutes } from './routes/likes.js'
 import { optionalAuth } from './middleware/jwt.js'
+import { handleSocket } from './socket.js'
 
 import { ApolloServer } from '@apollo/server'
 import { expressMiddleware } from '@apollo/server/express4'
@@ -29,16 +32,23 @@ app.get('/', (req, res) => {
   )
 })
 
-export { app }
+const server = createServer(app)
+const io = new Server(server, {
+  cors: {
+    origin: '*',
+  },
+})
+handleSocket(io)
+
+// index.js does `import { app }` and `app.listen(PORT)`, express & socket.io share a port
+export { server as app }
 
 const apolloServer = new ApolloServer({
   typeDefs,
   resolvers,
 })
 
-// optionalAuth reads "Authorization: Bearer <token>" if there is one and puts
-// the decoded token on req.auth. The context function hands it to every
-// resolver as the third argument, { auth }.
+// optionalAuth reads token if there is one and puts the user in req.auth, otherwise it does nothing
 apolloServer.start().then(() =>
   app.use(
     '/graphql',
