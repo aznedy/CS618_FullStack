@@ -10,6 +10,7 @@ import { Login } from './pages/Login.jsx'
 import { getPosts } from './api/posts.js'
 import { getUserInfo } from './api/users.js'
 import { ViewPost } from './pages/ViewPost.jsx'
+import { RootLayout } from './components/RootLayout.jsx'
 
 export const getPostById = async (postId) => {
   const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/
@@ -17,7 +18,7 @@ posts/${postId}`)
   return await res.json()
 }
 
-export const routes = [
+const pageRoutes = [
   {
     path: '/',
     loader: async () => {
@@ -87,3 +88,5 @@ export const routes = [
     element: <Login />,
   },
 ]
+// One pathless layout route (see RootLayout.jsx).
+export const routes = [{ element: <RootLayout />, children: pageRoutes }]
