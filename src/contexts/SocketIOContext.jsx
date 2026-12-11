@@ -17,26 +17,38 @@ export const SocketIOContextProvider = ({ children }) => {
 
   const [token] = useAuth()
 
+  // Runs in the browser, on user action, and on page load / token change.
   useEffect(() => {
-    if (token) {
-      const socket = io(import.meta.env.VITE_SOCKET_HOST, {
+    if (!token) return
+
+    const socket = io(
+      import.meta.env.VITE_SOCKET_HOST ?? import.meta.env.VITE_SOCKET_URL,
+      {
         query: window.location.search.substring(1),
         auth: { token },
-      })
+      },
+    )
 
-      socket.on('connect', () => {
-        setStatus('connected')
-        setError(null)
-      })
-      socket.on('connect_error', (err) => {
-        setStatus('error')
-        setError(err)
-      })
-      socket.on('disconnect', () => setStatus('disconnected'))
+    socket.on('connect', () => {
+      setStatus('connected')
+      setError(null)
+    })
+    socket.on('connect_error', (err) => {
+      setStatus('error')
+      setError(err)
+    })
+    socket.on('disconnect', () => setStatus('disconnected'))
 
-      setSocket(socket)
+    setSocket(socket)
+
+    // close the old connection on logout
+    return () => {
+      socket.disconnect()
+      setSocket(null)
+      setStatus('waiting')
+      setError(null)
     }
-  }, [token, setSocket, setStatus, setError])
+  }, [token])
 
   return (
     <SocketIOContext.Provider value={{ socket, status, error }}>
@@ -48,6 +60,7 @@ export const SocketIOContextProvider = ({ children }) => {
 SocketIOContextProvider.propTypes = {
   children: PropTypes.element.isRequired,
 }
+
 export function useSocket() {
   return useContext(SocketIOContext)
 }

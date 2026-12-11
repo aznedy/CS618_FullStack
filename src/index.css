@@ -228,3 +228,48 @@ input[type='submit']:disabled {
   object-fit: cover;
   border: 4px solid var(--color-accent);
 }
+
+/* Chat panel */
+.chat-panel {
+  max-width: 760px;
+  margin-top: 24px;
+  padding: 20px;
+  border: var(--card-border) solid var(--color-accent);
+  background-color: var(--color-card);
+}
+
+.chat-panel h2 {
+  margin-top: 0;
+}
+
+.chat-messages {
+  height: 220px;
+  margin: 12px 0;
+  padding: 8px 12px;
+  overflow-y: auto;
+  list-style: none;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-field);
+}
+
+.chat-message {
+  overflow-wrap: anywhere;
+}
+
+.chat-message b {
+  color: var(--color-ink);
+}
+
+.chat-empty {
+  font-style: italic;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-form input[type='text'] {
+  flex: 1;
+}

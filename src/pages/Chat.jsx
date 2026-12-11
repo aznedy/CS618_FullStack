@@ -1,5 +1,5 @@
 import { Header } from '../components/Header.jsx'
-import { Status } from '../components/Status.jsx'
+import { ChatPanel } from '../components/ChatPanel.jsx'
 export function Chat() {
   return (
     <div style={{ padding: 8 }}>
@@ -7,7 +7,7 @@ export function Chat() {
       <br />
       <hr />
       <br />
-      <Status />
+      <ChatPanel />
     </div>
   )
 }

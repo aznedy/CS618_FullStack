@@ -10,6 +10,8 @@ import { Login } from './pages/Login.jsx'
 import { getPosts } from './api/posts.js'
 import { getUserInfo } from './api/users.js'
 import { ViewPost } from './pages/ViewPost.jsx'
+import { Chat } from './pages/Chat.jsx'
+import { ChatPanel } from './components/ChatPanel.jsx'
 
 export const getPostById = async (postId) => {
   const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/
@@ -46,6 +48,7 @@ export const routes = [
       return (
         <HydrationBoundary state={dehydratedState}>
           <Blog />
+          <ChatPanel />
         </HydrationBoundary>
       )
     },
@@ -77,6 +80,10 @@ export const routes = [
         </HydrationBoundary>
       )
     },
+  },
+  {
+    path: '/chat',
+    element: <Chat />,
   },
   {
     path: '/signup',
