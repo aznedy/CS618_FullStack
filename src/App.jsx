@@ -22,8 +22,16 @@ export function App({ children }) {
   )
 }
 
+// Use VITE_GRAPHQL_URL when it is set (local .env). The production image only
+// gets VITE_BACKEND_URL (https://<backend>/api/v1), so fall back to the
+// backend's /graphql on the same origin.
+const graphqlUrl =
+  import.meta.env.VITE_GRAPHQL_URL ||
+  (import.meta.env.VITE_BACKEND_URL &&
+    new URL('/graphql', import.meta.env.VITE_BACKEND_URL).href)
+
 const apolloClient = new ApolloClient({
-  uri: import.meta.env.VITE_GRAPHQL_URL,
+  uri: graphqlUrl,
   cache: new InMemoryCache(),
 })
 

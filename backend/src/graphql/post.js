@@ -31,6 +31,9 @@ export const postResolver = {
     id: (post) => post._id.toString(),
     likeCount: (post) => post.likeCount ?? 0,
     author: async (post) => {
+      // Older posts can have no author. Post.author is nullable, so return null
+      // instead of an object whose username would be undefined.
+      if (!post.author) return null
       return await getUserInfoById(post.author)
     },
   },

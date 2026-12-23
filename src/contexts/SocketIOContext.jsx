@@ -7,7 +7,13 @@ export function SocketIOContextProvider({ children }) {
   // exists after the effect below has run, and effects never run during SSR.
   const [socket, setSocket] = useState(null)
   useEffect(() => {
-    const newSocket = io(import.meta.env.VITE_SOCKET_URL)
+    // Same fallback as the GraphQL URL: the Socket.IO server shares the
+    // backend's origin, which we can read from VITE_BACKEND_URL.
+    const socketUrl =
+      import.meta.env.VITE_SOCKET_URL ||
+      (import.meta.env.VITE_BACKEND_URL &&
+        new URL(import.meta.env.VITE_BACKEND_URL).origin)
+    const newSocket = io(socketUrl)
     newSocket.on('connect', () => {
       console.log('connected to socket.io as', newSocket.id)
     })
