@@ -5,3 +5,4 @@ backend
 .git
 .husky
 .commitlint.json
+gha-creds-*.json
